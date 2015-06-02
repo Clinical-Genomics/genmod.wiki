@@ -1,3 +1,4 @@
+
 Welcome to the genmod wiki!
 
 genmod is a tool for annotating and analyzing vcf files. By default variants will be annotated from the human refGene database but alternative annotations can be built with [genmod build_annotations](https://github.com/moonso/genmod/wiki/Build-Annotation). 
