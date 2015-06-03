@@ -21,7 +21,7 @@ In this case we say that the variant is phased.
 
 ### Autosomal Recessive ###
 
-For this model individuals can be carriers so healthy individuals can be heterozygous. Both alleles need to have the variant for an individual to be sick so a healthy individual can not be homozygous alternative and a sick individual *has* to be homozygous alternative.
+For this model individuals can be carriers so healthy individuals can be heterozygous. Both alleles need to have the variant for an individual to be sick so a healthy individual can not be homozygous alternative and a sick individual *has* to be homozygous alternative. If the pattern is followed the variant will be annotated with ```AR_hom```. The variant will be annotated with ```AR_hom_dn``` if the pattern is followed and one of the parents are ```0/0```.
 
 **A variant is following the AR_hom pattern if:**
 - Healthy individual:
@@ -31,66 +31,99 @@ For this model individuals can be carriers so healthy individuals can be heteroz
   - Have to be homozygote reference or heterozygote.
   - No call will induce that the model is not followed
     
-Affected:
-        - Have to be homozygote alternative.
-        - If no call we can not exclude AR
-        if strict:
-            - Have to be homozygote alternative
-            - No call will return false
-    
-    No affection status:
-        We can not tell if variant follows the model or not.
-
-* Affected individuals have to be homozygous alternative (hom. alt.)
-* Healthy individuals cannot be hom. alt.
-* Variant is considered _de novo_ if both parents are genotyped and do not carry the variant
-
+- Affected individual:
+   - Have to be homozygote alternative.
+   - If no call we can not exclude AR
+- if ```--strict```:
+    - Have to be homozygote alternative
+    - No call will return false
 
 ### Autosomal Dominant ###
 
-* Affected individuals have to be heterozygous (het.)
-* Healthy individuals cannot have the alternative variant
-* Variant is considered _de novo_ if both parents are genotyped and do not carry the variant
+If the Autosomal Dominant pattern is followed the variant will be annotated with ```AD```.
+
+**A variant is following the dominant patttern if:**
+- Healthy:
+  - Can not have the variant in any form.
+  - If no call we can not exclude dominant.
+- if ```--strict```:
+  - Have to be homozygote reference
+  - No call will return false
+    
+- Affected:
+  - Has to be heterozygote for this position.
+  - If no call we can not exclude dominant.
+- if ```--strict```:
+  - Have to be heterozygote
+  - No call will return false
+    
+- No affection status:
+  - We can not tell if variant follows the model or not.
 
 
 ### Autosomal Compound Heterozygote ###
 
 This model includes pairs of exonic variants that are present within the same gene. 
-**The default behaviour of GENMOD is to look for compounds only in exonic/canonical splice sites**.
+The default behaviour of **genmod** is to look for compounds only in exonic/canonical splice sites.
 The reason for this is that since some genes have huge intronic regions the data will be drowned in compound pairs.
 If the user wants all variants in genes checked use the flag -gene/--whole_gene.
+If the pattern is followed for a variant it will be annotated with ```AR_comp```.
 
 1. Non-phased data:
-	* Affected individuals have to be het. for both variants
-	* Healthy individuals can be het. for one of the variants but cannot have both variants
-	* Variant is considered _de novo_ if only one or no variant is found in the parents
+	- Affected individuals have to be het. for both variants
+	- Healthy individuals can be het. for one of the variants but cannot have both variants
+	- Variant is considered _de novo_ if only one or no variant is found in the parents
   	
   
 2. Phased data:
-	* All affected individuals have to be het. for both variants **and** the variants has to be on two different alleles
-	* Healthy individuals can be heterozygous for one but cannot have both variants
-	* If only one or no variant is found in parents it is considered _de novo_
+	- All affected individuals have to be het. for both variants **and** the variants has to be on two different alleles
+	- Healthy individuals can be heterozygous for one but cannot have both variants
+	- If only one or no variant is found in parents it is considered _de novo_
 
 
 ### X-Linked Dominant###
 
 These traits are inherited on the x-chromosome, of which men have one allele and women have two. 
+If the pattern is followed the variant will be annotated with ```XD```.
 
-* Variant has to be on chromosome X
-* Affected individuals have to be het. or hom. alt.
-* Healthy males cannot carry the variant
-* Healthy females can carry the variant (because of X inactivation)
-* If sex is male the variant is considered _de novo_ if mother is genotyped and does not carry the variant
-* If sex is female variant is considered _de novo_ if none of the parents carry the variant
+**A variant is following the XD pattern if:**
+- Healthy:
+  - Can not be homozygote alternative
+  - Healthy females can be heterozygotes. This is possible since there are several documented diseases where only one allele at a time is expressed during development.
+  - If no call we can not exclude XR
+-if strict:
+  - Have to be homozygote reference (or heterozygote womens).
+  - No call will return False
     
+- Affected:
+  - Have to be heterozygote.
+  - If no call we can not exclude AR
+- if strict:
+  - Have to be heterozygote or homozygote(for males)
+  - No call will return false
+    
+- No affection status:
+  - We can not tell if variant follows the model or not.
 
 ### X Linked Recessive ###
 
-* Variant has to be on chromosome X
-* Affected males have to be het. or hom. alt. (het is theoretically not possible in males, but can occur due to Pseudo Autosomal Regions).
-* Affected females have to be hom. alt.
-* Healthy females cannot be hom. alt.
-* Healthy males cannot carry the variant
-* If sex is male the variant is considered _de novo_ if mother is genotyped and does not carry the variant
-* If sex is female variant is considered _de novo_ if not both parents carry the variant
+If the pattern is followed the variant will be annotated with ```XR```.
 
+**A variant is following the XR pattern if:**
+- Healthy:
+  - Can not be homozygote alternative
+  - If no call we can not exclude XR
+  - Males can not have variant at all. This is added since sometimes males get called as heterozygotes even though they only have one copy of the X chromosome.
+- if strict:
+  - Have to be homozygote reference(if male) or heterozygote(if female).
+  - No call will return False
+        
+- Affected:
+  - Have to be homozygote alternative(or heterozygote if male).
+  - If no call we can not exclude AR
+- if strict:
+  - Have to be homozygote alternative(or heterozygote if male)
+  - No call will return false
+        
+- No affection status:
+  - We can not tell if variant follows the model or not.
