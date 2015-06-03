@@ -1,7 +1,7 @@
 # Genetic Models
 
-The following sections describe what rules that apply for the different genetic models.
-For default **genmod** will annotate a variant that a inheritance pattern is followed if it is not contradicted in the data.
+The following sections describe what rules that apply for the different genetic models.\n
+By default **genmod** will annotate a variant that a inheritance pattern is followed if it is not contradicted in the data.
 So for example if a sick proband is ```0/1```and one healthy parent is ```0/0```and the other healthy parent is ```./.``` the Autosomal Dominant inheritance pattern is followed, since there is nothing in the data that contradicts the model.
 There is a flag in **genmod** named ```--strict```. When used each model has to be 'prooved' in the data.
 So in the above example the proband would not be annotated as Autosomal Dominant.
